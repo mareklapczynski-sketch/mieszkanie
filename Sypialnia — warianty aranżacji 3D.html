@@ -75,6 +75,7 @@ h1{font:500 26px/1.1 Fraunces,Georgia,serif;margin:0;text-wrap:balance}
  <p class="note" id="vedit" hidden>Ten układ zmieniłeś — opisane wymiary mogą się już nie zgadzać. Zaznacz element, żeby zobaczyć jego aktualne odległości.</p>
  <div class="row"><span>Pora</span><button class="chip on" data-t="day">Dzień</button><button class="chip" data-t="eve">Wieczór</button></div>
  <div class="row"><span>Przejścia</span><button class="chip on" id="dimT">Pokaż wymiary</button></div>
+ <div class="row"><span>Lamele naprzeciw</span><button class="chip on" id="lamT">Włączone</button></div>
  <div class="leg"><span><i style="background:#c62828"></i>&lt; 60 cm</span><span><i style="background:#d98200"></i>60–89 cm</span><span><i style="background:#2e7d32"></i>≥ 90 cm</span></div>
  <div class="row"><span>Układ</span><button class="chip" id="undoA">Cofnij</button><button class="chip" id="resetA">Przywróć układ</button></div>
  <p class="note">Kliknij Kallax, łóżko, szafkę nocną, krzesło lub dywan, żeby je przesunąć, obrócić albo usunąć. Szafa, zabudowa i rower są stałe.</p>
@@ -247,7 +248,7 @@ function bike(x0,yPlane,zb){const g=new THREE.Group(),BK=M(0x2f3a45,.4),TY=M(0x1
 let ledLight=null;
 function ledAt(){ledLight=new THREE.PointLight(col(0xffa860),0,2.6,2);VAR.add(ledLight)}
 // ===== układy =====
-const EF=()=>779.5-(C().feat==='lamBike'||(C().feat==='lamBed'&&vKey==='Ap')?3.2:0); // lico ściany wschodniej
+const EF=()=>779.5-(lamOpp?3.2:0); // lico ściany wschodniej
 const WF=()=>498;                              // lico ściany zachodniej przy łóżku
 const BED_W=148.8,BED_L=206,BIKE_OFF=23,BIKE_HALF=21;
 const V={
@@ -272,7 +273,7 @@ const V={
 };
 function buildCommon(){const c=C();
  if(c.feat==='paint')box(292.5,778.9,572.5,779.4,0,H,M(c.paint,.95),VAR);
- if(c.feat==='lamBike'||(c.feat==='lamBed'&&vKey==='Ap'))lamele(292.5,572.5,779.5,-1);
+ if(lamOpp)lamele(292.5,572.5,779.5,-1);
  box(359.5,491.5,572.5,494.8,0,H,mBlack,VAR);lamele(359.5,572.5,494.8,1);box(357,491.5,359.5,498,0,H,M(0xd2ac78,.6),VAR);
  regF('chair','Krzesło biurowe',item(167,592,48,52,0,chair,VAR));
  deskLamp(164,546,c);pendant(360,632);if(c.bed!=='uph')ledAt()}
@@ -295,7 +296,7 @@ const sun=new THREE.DirectionalLight(col(0xfff0d8),2.6);sun.position.copy(W(-700
 sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:25});sun.shadow.bias=-.0004;sun.shadow.normalBias=.02;
 const fill=new THREE.DirectionalLight(col(0xe8f0ff),.35);fill.position.copy(W(-400,610,180));S.add(fill);
 const amb=new THREE.AmbientLight(col(0xffffff),.12);S.add(amb);
-let time='day',vKey='A',showDims=true;
+let time='day',vKey='A',showDims=true,lamOpp=true;
 function applyTime(){const day=time==='day';
  S.background=col(day?0xcfdcea:0x161b26);hemi.intensity=day?.55:.05;sun.intensity=day?2.6:0;fill.intensity=day?.35:0;amb.intensity=day?.12:.03;R.toneMappingExposure=day?1.05:1.25;
  LIGHTS.forEach(o=>{o.L.intensity=day?0:o.max;if(o.sh)o.sh.material.emissiveIntensity=day?0:.9});
@@ -310,7 +311,7 @@ function setVariant(k){vKey=k;const v=V[k];
  applyEdits(VEDIT,k);select(null);
  buildDims(v.dims());dimVis();applyTime();
  $('#vname').textContent=v.name;$('#vlist').innerHTML='';v.list().forEach(([t,w])=>{const li=document.createElement('li');li.textContent=t;if(w)li.className='warn';$('#vlist').appendChild(li)});
- $$('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===k));if(view==='bed'||view==='bike')goView(view);saveUI()}
+ $$('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===k));const lt=$('#lamT');lt.classList.toggle('on',lamOpp);lt.textContent=lamOpp?'Włączone':'Wyłączone';if(view==='bed'||view==='bike')goView(view);saveUI()}
 // ===== kamera =====
 let view='in';const tgt=new THREE.Vector3(),pos=new THREE.Vector3(),tgtG=new THREE.Vector3(),posG=new THREE.Vector3();
 const VIEWS={in:()=>[W(318,500,165),W(470,705,55)],win:()=>[W(168,650,158),W(572,610,95)],bed:()=>{const c=V[vKey].cam;return[W(300,560,172),W(c[0],c[1],45)]},
@@ -335,8 +336,8 @@ cv.addEventListener('wheel',e=>{e.preventDefault();const off=pos.clone().sub(tgt
 const KEY='sypialnia-ukladA-edycja-v1',KEY_OLD='sypialnia-warianty-edycja-v1',KEY_UI='sypialnia-ukladA-ui-v1';let ST={k:{},A:{},Ap:{}},undoSt=[],sel=null;
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&typeof d==='object')['k','A','Ap'].forEach(k=>{if(d[k]&&typeof d[k]==='object')ST[k]=d[k]});
  else{const o=JSON.parse(localStorage.getItem(KEY_OLD)||'null');if(o&&o.k&&typeof o.k==='object')ST.k=o.k}}catch(e){}
-try{const u=JSON.parse(localStorage.getItem(KEY_UI)||'null');if(u){if(V[u.v])vKey=u.v;if(CON[u.k])kKey=u.k}}catch(e){}
-function saveUI(){try{localStorage.setItem(KEY_UI,JSON.stringify({v:vKey,k:kKey}))}catch(e){}}
+try{const u=JSON.parse(localStorage.getItem(KEY_UI)||'null');if(u){if(V[u.v])vKey=u.v;if(CON[u.k])kKey=u.k;if(typeof u.lo==='boolean')lamOpp=u.lo}}catch(e){}
+function saveUI(){try{localStorage.setItem(KEY_UI,JSON.stringify({v:vKey,k:kKey,lo:lamOpp}))}catch(e){}}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
 function snapPush(){undoSt.push(JSON.stringify(ST));if(undoSt.length>80)undoSt.shift()}
 const scope=o=>o.kind==='wall'?'k':vKey;
@@ -384,6 +385,7 @@ $$('[data-k]').forEach(b=>b.onclick=()=>{kKey=b.dataset.k;setVariant(vKey)});
 $$('[data-t]').forEach(b=>b.onclick=()=>{time=b.dataset.t;$$('[data-t]').forEach(x=>x.classList.toggle('on',x===b));applyTime()});
 $('#dimT').onclick=()=>{showDims=!showDims;dimVis();$('#dimT').classList.toggle('on',showDims);$('#dimT').textContent=showDims?'Pokaż wymiary':'Wymiary ukryte'};
 $$('.views button').forEach(b=>b.onclick=()=>goView(b.dataset.c));
+$('#lamT').onclick=()=>{lamOpp=!lamOpp;setVariant(vKey)};
 $('#tog').onclick=()=>{const c=$('.card'),o=!c.classList.contains('open');c.classList.toggle('open',o);$('#tog').setAttribute('aria-expanded',o);$('#tog').textContent=o?'Zwiń':'Opis'};
 addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo();return}
