@@ -65,7 +65,7 @@ h1{font:500 26px/1.1 Fraunces,Georgia,serif;margin:0;text-wrap:balance}
 <aside class="card">
  <h1>Sypialnia — układ A</h1>
  <p class="sub">Łóżko 148,8 × 206 cm · rower szosowy ok. 172 cm · pokój 425 × 295 cm · szafa i zabudowa bez zmian · ścianka z lameli 220 cm maskuje drzwi przesuwne</p>
- <div class="top"><div class="seg" role="tablist" aria-label="Układ"><button data-v="A" class="on">A: rower naprzeciw</button><button data-v="Ap">A: rower nad łóżkiem</button></div><button id="tog" aria-expanded="false" aria-controls="more">Opis</button></div>
+ <div class="top"><div class="seg" role="tablist" aria-label="Układ"><button data-v="A" class="on">A: rower naprzeciw</button><button data-v="Ap">A: rower nad łóżkiem</button><button data-v="B">Obrót 90°: wezgłowie przy lamelach</button><button data-v="Bp">Obrót 90°: wezgłowie pod rowerem</button></div><button id="tog" aria-expanded="false" aria-controls="more">Opis</button></div>
  <p class="lab">Koncepcja</p>
  <div class="seg k3" role="tablist" aria-label="Koncepcja"><button data-k="k1" class="on">Ciepły minimalizm</button><button data-k="k2">Nowoczesny z akcentem</button><button data-k="k3">Skandynawski loft</button></div>
  <div id="more">
@@ -269,6 +269,24 @@ const V={
    regF('bed','Łóżko 140×200',item(366.5,y,BED_W,BED_L,90,c.bed==='uph'?bedUph(c):bedLev(c),VAR));
    regF('ns1','Szafka nocna',item(529.5,y-42,40,43,90,nightstand(c),VAR));sconce(571.5,y-22,c);
    bike(352.5,EF()-BIKE_OFF,150);frames(498,130,c);floorLamp(322,757,c);
+   regF('rug','Dywan',rug(330,y-60,560,y+100,c));}},
+ B:{name:'Obrót 90°: wezgłowie przy ścianie z lameli',
+  list:()=>{const g=Math.round(EF()-BIKE_OFF-BIKE_HALF-(WF()+BED_L));return [['Wezgłowie przy ścianie z lameli, łóżko wchodzi w głąb pokoju.'],['Dłuższy bok łóżka przy ścianie z Kallaxami, szafka nocna od strony okna.'],[`Między nogami łóżka a rowerem ok. ${g} cm.`,g<60?1:0],['Obrazki nad wezgłowiem, na lamelach.']]},
+  cam:[498,600],bikeZ:130,
+  dims:()=>[[500,WF()+BED_L,500,EF()-BIKE_OFF-BIKE_HALF],[230,566.5,230,719.5]],
+  build(){const c=C(),y=WF(),x=572.5-BED_W;
+   regF('bed','Łóżko 140×200',item(x,y,BED_W,BED_L,0,c.bed==='uph'?bedUph(c):bedLev(c),VAR));
+   regF('ns1','Szafka nocna',item(x-42,y+2,40,43,0,nightstand(c),VAR));
+   bike(347.5,EF()-BIKE_OFF,80);frames(y,112,c);floorLamp(322,757,c);
+   regF('rug','Dywan',rug(330,y+90,560,y+250,c));}},
+ Bp:{name:'Obrót 90°: wezgłowie pod rowerem',
+  list:()=>{const g=Math.round(EF()-BED_L-WF());return [['Wezgłowie przy ścianie naprzeciw wejścia, rower wisi nad nim.'],['Dłuższy bok łóżka przy ścianie z Kallaxami, szafka nocna od strony okna.'],[`Od ściany z lameli do nóg łóżka ok. ${g} cm.`,g<60?1:0],['Rower nad wezgłowiem: mocne kotwy i czysty łańcuch.',1]]},
+  cam:[498,680],bikeZ:195,
+  dims:()=>[[500,WF(),500,EF()-BED_L],[230,566.5,230,719.5]],
+  build(){const c=C(),x=572.5-BED_W,y=EF()-BED_L;
+   regF('bed','Łóżko 140×200',item(x,y,BED_W,BED_L,180,c.bed==='uph'?bedUph(c):bedLev(c),VAR));
+   regF('ns1','Szafka nocna',item(x-42,EF()-45,40,43,180,nightstand(c),VAR));
+   bike(352.5,EF()-BIKE_OFF,150);frames(WF(),130,c);floorLamp(322,757,c);
    regF('rug','Dywan',rug(330,y-60,560,y+100,c));}}
 };
 function buildCommon(){const c=C();
@@ -333,8 +351,8 @@ cv.addEventListener('pointermove',e=>{
  const off=pos.clone().sub(tgt),sp=new THREE.Spherical().setFromVector3(off);sp.theta-=dx;sp.phi=Math.min(Math.PI-.05,Math.max(.02,sp.phi-dy));off.setFromSpherical(sp);pos.copy(tgt).add(off);posG.copy(pos);tgtG.copy(tgt)});
 cv.addEventListener('wheel',e=>{e.preventDefault();const off=pos.clone().sub(tgt);off.multiplyScalar(Math.min(1.25,Math.max(.8,1+e.deltaY*.001)));if(off.length()>.4&&off.length()<16){pos.copy(tgt).add(off);posG.copy(pos)}},{passive:false});
 // ===== edycja =====
-const KEY='sypialnia-ukladA-edycja-v1',KEY_OLD='sypialnia-warianty-edycja-v1',KEY_UI='sypialnia-ukladA-ui-v1';let ST={k:{},A:{},Ap:{}},undoSt=[],sel=null;
-try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&typeof d==='object')['k','A','Ap'].forEach(k=>{if(d[k]&&typeof d[k]==='object')ST[k]=d[k]});
+const KEY='sypialnia-ukladA-edycja-v1',KEY_OLD='sypialnia-warianty-edycja-v1',KEY_UI='sypialnia-ukladA-ui-v1';let ST={k:{},A:{},Ap:{},B:{},Bp:{}},undoSt=[],sel=null;
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&typeof d==='object')['k','A','Ap','B','Bp'].forEach(k=>{if(d[k]&&typeof d[k]==='object')ST[k]=d[k]});
  else{const o=JSON.parse(localStorage.getItem(KEY_OLD)||'null');if(o&&o.k&&typeof o.k==='object')ST.k=o.k}}catch(e){}
 try{const u=JSON.parse(localStorage.getItem(KEY_UI)||'null');if(u){if(V[u.v])vKey=u.v;if(CON[u.k])kKey=u.k;if(typeof u.lo==='boolean')lamOpp=u.lo}}catch(e){}
 function saveUI(){try{localStorage.setItem(KEY_UI,JSON.stringify({v:vKey,k:kKey,lo:lamOpp}))}catch(e){}}
@@ -395,7 +413,7 @@ addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&(e.key===' '||e.k
   if(e.key.toLowerCase()==='r'){rotSel();return}
   if(e.key.startsWith('Arrow')){e.preventDefault();if(sel.kind==='wall')step(e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0,e.key==='ArrowUp'?1:e.key==='ArrowDown'?-1:0);
    else nudgeFloor(e.key==='ArrowLeft'?-st:e.key==='ArrowRight'?st:0,e.key==='ArrowUp'?-st:e.key==='ArrowDown'?st:0);return}}
- if(e.key==='ArrowRight'||e.key==='ArrowLeft')setVariant(vKey==='A'?'Ap':'A')});
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const o=['A','Ap','B','Bp'],i=o.indexOf(vKey);setVariant(o[(i+(e.key==='ArrowRight'?1:3))%4])}});
 function resize(){R.setPixelRatio(Math.min(2,devicePixelRatio));R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.fov=innerWidth<700?68:55;cam.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
 applyEdits(EDIT_K,'k');setVariant(vKey);goView('in',true);$('#load').remove();
