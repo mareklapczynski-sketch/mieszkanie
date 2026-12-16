@@ -64,7 +64,7 @@ h1{font:500 26px/1.1 Fraunces,Georgia,serif;margin:0;text-wrap:balance}
 <div id="load">Ustawiam meble…</div>
 <aside class="card">
  <h1>Sypialnia — układ A</h1>
- <p class="sub">Łóżko 148,8 × 206 cm · rower szosowy ok. 172 cm · pokój 425 × 295 cm · szafa i zabudowa bez zmian</p>
+ <p class="sub">Łóżko 148,8 × 206 cm · rower szosowy ok. 172 cm · pokój 425 × 295 cm · szafa i zabudowa bez zmian · ścianka GK 220 cm maskuje drzwi przesuwne</p>
  <div class="top"><div class="seg" role="tablist" aria-label="Układ"><button data-v="A" class="on">A: rower naprzeciw</button><button data-v="Ap">A: rower nad łóżkiem</button></div><button id="tog" aria-expanded="false" aria-controls="more">Opis</button></div>
  <p class="lab">Koncepcja</p>
  <div class="seg k3" role="tablist" aria-label="Koncepcja"><button data-k="k1" class="on">Ciepły minimalizm</button><button data-k="k2">Nowoczesny z akcentem</button><button data-k="k3">Skandynawski loft</button></div>
@@ -130,7 +130,8 @@ const ceil=box(135.5,472.5,597.5,804.5,H,H+8,mCeil,S,false);ceil.receiveShadow=t
 box(135.5,779.5,597.5,804.5,0,H,mWall);
 box(572.5,380,597.5,779.5,0,H,mWall);
 box(397.5,472.5,572.5,492,0,H,mWall);box(385.5,407.5,397.5,484.5,0,H,mWall);
-box(195.5,472.5,275.5,484.5,0,H,mWall);box(359.5,472.5,385.5,484.5,0,H,mWall);box(275.5,472.5,359.5,484.5,210,H,mWall);
+box(195.5,472.5,275.5,484.5,0,H,mWall);box(359.5,472.5,385.5,484.5,0,H,mWall);
+box(359.5,499,572.5,505.5,0,H,mWall);box(270,494.5,366,496,0,H,mGlass,S,false);box(270,491,572.5,498,H-6,H,mAlu);
 box(135.5,468.5,195.5,488.5,0,H,mWall);
 box(-26,472.5,15,498.5,0,H,mWall);box(122,472.5,135.5,484.5,0,H,mWall);box(15,477,122,480,0,H,mGlass,S,false);
 box(135.5,484.5,147.5,507.5,0,H,mWall);box(135.5,712.5,147.5,779.5,0,H,mWall);
@@ -169,7 +170,7 @@ function makeKallax(id,name,y,w,z,cols,rows,book){const h=42+(rows-1)*35;
  const st=new THREE.Mesh(new THREE.BoxGeometry(.012,.006,w/100-.04),mLED);st.position.set(-.15,-h/200-.004,0);wr.add(st);
  const L=new THREE.PointLight(col(0xffb46b),0,1.8,2);L.position.set(-.12,-h/200-.06,0);wr.add(L);KL.push({L,st});
  return reg({id,name,kind:'wall',g:wr},EDIT_K)}
-makeKallax('k13','Kallax 1×3',492,42,268-112,1,3,'#6d4c41');makeKallax('k22','Kallax 2×2',536,77,233-77,2,2,'#455a64');makeKallax('k12','Kallax 1×2',615,42,233-77,1,2,'#b0283a');
+makeKallax('k13','Kallax 1×3',506,42,268-112,1,3,'#6d4c41');makeKallax('k22','Kallax 2×2',550,77,233-77,2,2,'#455a64');makeKallax('k12','Kallax 1×2',629,42,233-77,1,2,'#b0283a');
 // ===== koncepcje =====
 const CON={
  k1:{desc:'Ciepła biel, lamele z jasnego dębu wzdłuż łóżka, fronty szafy oklejone na piaskowo, boki w dębie, łóżko tapicerowane w lnie.',
@@ -247,7 +248,7 @@ let ledLight=null;
 function ledAt(){ledLight=new THREE.PointLight(col(0xffa860),0,2.6,2);VAR.add(ledLight)}
 // ===== układy =====
 const EF=()=>779.5-(C().feat==='lamBike'||(C().feat==='lamBed'&&vKey==='Ap')?3.2:0); // lico ściany wschodniej
-const WF=()=>C().feat==='lamBed'&&vKey==='A'?495.2:492;                              // lico ściany zachodniej przy łóżku
+const WF=()=>C().feat==='lamBed'&&vKey==='A'?508.7:505.5;                              // lico ściany zachodniej przy łóżku
 const BED_W=148.8,BED_L=206,BIKE_OFF=23,BIKE_HALF=21;
 const V={
  A:{name:'Układ A: łóżko pod Kallaxami, rower na ścianie naprzeciw',
@@ -260,19 +261,19 @@ const V={
    bike(347.5,EF()-BIKE_OFF,80);frames(y,112,c);floorLamp(318,757,c);
    regF('rug','Dywan',rug(330,y+50,560,y+210,c));}},
  Ap:{name:'Układ A odwrotnie: łóżko przy ścianie wschodniej, rower nad łóżkiem',
-  list:()=>[['Wezgłowie pod Kallaxami, dłuższy bok łóżka przy ścianie wschodniej.'],['Rower wisi nad łóżkiem, dół kół 150 cm nad podłogą, kończy się przed wezgłowiem.'],[`Od strony wejścia ok. ${Math.round(EF()-BED_W-492)} cm wolnej podłogi; szafka nocna i kinkiet z tej strony.`],['Między nogami łóżka a boczną ścianką szafy 74 cm.'],['Rower nad łóżkiem: mocne kotwy, czysty łańcuch, przy siedzeniu w łóżku głowa przy wezgłowiu.',1]],
+  list:()=>[['Wezgłowie pod Kallaxami, dłuższy bok łóżka przy ścianie wschodniej.'],['Rower wisi nad łóżkiem, dół kół 150 cm nad podłogą, kończy się przed wezgłowiem.'],[`Od strony wejścia ok. ${Math.round(EF()-BED_W-505.5)} cm wolnej podłogi; szafka nocna i kinkiet z tej strony.`],['Między nogami łóżka a boczną ścianką szafy 74 cm.'],['Rower nad łóżkiem: mocne kotwy, czysty łańcuch, przy siedzeniu w łóżku głowa przy wezgłowiu.',1]],
   cam:[469.5,705],bikeZ:195,
-  dims:()=>[[450,492,450,EF()-BED_W],[292.5,700,366.5,700],[230,566.5,230,719.5]],
+  dims:()=>[[450,505.5,450,EF()-BED_W],[292.5,700,366.5,700],[230,566.5,230,719.5]],
   build(){const c=C(),y=EF()-BED_W;
    regF('bed','Łóżko 140×200',item(366.5,y,BED_W,BED_L,90,c.bed==='uph'?bedUph(c):bedLev(c),VAR));
    regF('ns1','Szafka nocna',item(529.5,y-42,40,43,90,nightstand(c),VAR));sconce(571.5,y-22,c);
-   bike(352.5,EF()-BIKE_OFF,150);frames(492,130,c);floorLamp(322,757,c);
+   bike(352.5,EF()-BIKE_OFF,150);frames(505.5,130,c);floorLamp(322,757,c);
    regF('rug','Dywan',rug(330,y-60,560,y+100,c));}}
 };
 function buildCommon(){const c=C();
  if(c.feat==='paint')box(292.5,778.9,572.5,779.4,0,H,M(c.paint,.95),VAR);
  if(c.feat==='lamBike'||(c.feat==='lamBed'&&vKey==='Ap'))lamele(292.5,572.5,779.5,-1);
- if(c.feat==='lamBed'&&vKey==='A')lamele(397.5,531,492,1);
+ if(c.feat==='lamBed'&&vKey==='A')lamele(359.5,531,505.5,1);
  regF('chair','Krzesło biurowe',item(167,592,48,52,0,chair,VAR));
  deskLamp(164,546,c);pendant(360,632);if(c.bed!=='uph')ledAt()}
 // ===== wymiary przejść =====
@@ -312,7 +313,7 @@ function setVariant(k){vKey=k;const v=V[k];
  $$('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===k));if(view==='bed'||view==='bike')goView(view);saveUI()}
 // ===== kamera =====
 let view='in';const tgt=new THREE.Vector3(),pos=new THREE.Vector3(),tgtG=new THREE.Vector3(),posG=new THREE.Vector3();
-const VIEWS={in:()=>[W(318,492,165),W(470,705,55)],win:()=>[W(168,650,158),W(572,610,95)],bed:()=>{const c=V[vKey].cam;return[W(300,560,172),W(c[0],c[1],45)]},
+const VIEWS={in:()=>[W(318,500,165),W(470,705,55)],win:()=>[W(168,650,158),W(572,610,95)],bed:()=>{const c=V[vKey].cam;return[W(300,560,172),W(c[0],c[1],45)]},
  bike:()=>[W(340,560,105),W(445,779,V[vKey].bikeZ)],top:()=>innerWidth>700?[W(300,690,900),W(360,690,0)]:[W(300,632,1000),W(360,632,0)]};
 function goView(k,instant){view=k;const [p,t]=VIEWS[k]();posG.copy(p);tgtG.copy(t);if(instant){pos.copy(p);tgt.copy(t)}$$('.views button').forEach(b=>b.classList.toggle('on',b.dataset.c===k))}
 let drag=false,lx=0,ly=0,sx=0,sy=0,mv=null;
@@ -347,7 +348,7 @@ function setRay(e){const r=cv.getBoundingClientRect();ndc.set((e.clientX-r.left)
 const allEd=()=>EDIT_K.concat(VEDIT);
 function pickEd(e){setRay(e);const ms=[];allEd().forEach(o=>{if(o.g.visible)o.g.traverse(m=>{if(m.isMesh)ms.push(m)})});const h=ray.intersectObjects(ms,false)[0];return h?{o:h.object.userData.ed,p:h.point.clone()}:null}
 function clickSel(e){const h=pickEd(e);select(h&&h.o?h.o:null)}
-const WX=(572.5-OX)/100,RX0=(147.5-OX)/100,RX1=(572.5-OX)/100,RZ0=(484.5-OY)/100,RZ1=(779.5-OY)/100,KZ0=(492-OY)/100;
+const WX=(572.5-OX)/100,RX0=(147.5-OX)/100,RX1=(572.5-OX)/100,RZ0=(484.5-OY)/100,RZ1=(779.5-OY)/100,KZ0=(505.5-OY)/100;
 function clampObj(o){const g=o.g;g.updateMatrixWorld(true);let b=new THREE.Box3().setFromObject(g);
  if(o.kind==='wall'){g.position.x+=WX-b.max.x;if(b.min.z<KZ0)g.position.z+=KZ0-b.min.z;if(b.max.z>RZ1)g.position.z-=b.max.z-RZ1;if(b.min.y<0)g.position.y-=b.min.y;if(b.max.y>H/100)g.position.y-=b.max.y-H/100}
  else{if(b.min.x<RX0)g.position.x+=RX0-b.min.x;if(b.max.x>RX1)g.position.x-=b.max.x-RX1;if(b.min.z<RZ0)g.position.z+=RZ0-b.min.z;if(b.max.z>RZ1)g.position.z-=b.max.z-RZ1}}
