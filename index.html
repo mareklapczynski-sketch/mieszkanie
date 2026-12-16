@@ -64,7 +64,7 @@ h1{font:500 26px/1.1 Fraunces,Georgia,serif;margin:0;text-wrap:balance}
 <div id="load">Ustawiam meble…</div>
 <aside class="card">
  <h1>Sypialnia — układ A</h1>
- <p class="sub">Łóżko 148,8 × 206 cm · rower szosowy ok. 172 cm · pokój 425 × 295 cm · szafa i zabudowa bez zmian · ścianka GK 220 cm maskuje drzwi przesuwne</p>
+ <p class="sub">Łóżko 148,8 × 206 cm · rower szosowy ok. 172 cm · pokój 425 × 295 cm · szafa i zabudowa bez zmian · ścianka z lameli 220 cm maskuje drzwi przesuwne</p>
  <div class="top"><div class="seg" role="tablist" aria-label="Układ"><button data-v="A" class="on">A: rower naprzeciw</button><button data-v="Ap">A: rower nad łóżkiem</button></div><button id="tog" aria-expanded="false" aria-controls="more">Opis</button></div>
  <p class="lab">Koncepcja</p>
  <div class="seg k3" role="tablist" aria-label="Koncepcja"><button data-k="k1" class="on">Ciepły minimalizm</button><button data-k="k2">Nowoczesny z akcentem</button><button data-k="k3">Skandynawski loft</button></div>
@@ -131,7 +131,7 @@ box(135.5,779.5,597.5,804.5,0,H,mWall);
 box(572.5,380,597.5,779.5,0,H,mWall);
 box(397.5,472.5,572.5,484.5,0,H,mWall);box(385.5,407.5,397.5,484.5,0,H,mWall);
 box(195.5,472.5,275.5,484.5,0,H,mWall);box(359.5,472.5,385.5,484.5,0,H,mWall);
-box(359.5,491.5,572.5,498,0,H,mWall);box(270,487,366,488.5,0,H,mGlass,S,false);box(270,484.5,572.5,491,H-6,H,mAlu);
+box(270,487,366,488.5,0,H,mGlass,S,false);box(270,484.5,572.5,491,H-6,H,mAlu);
 box(135.5,468.5,195.5,488.5,0,H,mWall);
 box(-26,472.5,15,498.5,0,H,mWall);box(122,472.5,135.5,484.5,0,H,mWall);box(15,477,122,480,0,H,mGlass,S,false);
 box(135.5,484.5,147.5,507.5,0,H,mWall);box(135.5,712.5,147.5,779.5,0,H,mWall);
@@ -248,7 +248,7 @@ let ledLight=null;
 function ledAt(){ledLight=new THREE.PointLight(col(0xffa860),0,2.6,2);VAR.add(ledLight)}
 // ===== układy =====
 const EF=()=>779.5-(C().feat==='lamBike'||(C().feat==='lamBed'&&vKey==='Ap')?3.2:0); // lico ściany wschodniej
-const WF=()=>C().feat==='lamBed'&&vKey==='A'?501.2:498;                              // lico ściany zachodniej przy łóżku
+const WF=()=>498;                              // lico ściany zachodniej przy łóżku
 const BED_W=148.8,BED_L=206,BIKE_OFF=23,BIKE_HALF=21;
 const V={
  A:{name:'Układ A: łóżko pod Kallaxami, rower na ścianie naprzeciw',
@@ -273,7 +273,7 @@ const V={
 function buildCommon(){const c=C();
  if(c.feat==='paint')box(292.5,778.9,572.5,779.4,0,H,M(c.paint,.95),VAR);
  if(c.feat==='lamBike'||(c.feat==='lamBed'&&vKey==='Ap'))lamele(292.5,572.5,779.5,-1);
- if(c.feat==='lamBed'&&vKey==='A')lamele(359.5,531,498,1);
+ box(359.5,491.5,572.5,494.8,0,H,mBlack,VAR);lamele(359.5,572.5,494.8,1);box(357,491.5,359.5,498,0,H,M(0xd2ac78,.6),VAR);
  regF('chair','Krzesło biurowe',item(167,592,48,52,0,chair,VAR));
  deskLamp(164,546,c);pendant(360,632);if(c.bed!=='uph')ledAt()}
 // ===== wymiary przejść =====
